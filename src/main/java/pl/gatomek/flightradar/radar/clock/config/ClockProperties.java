@@ -15,20 +15,21 @@ public class ClockProperties {
     }
 
     public String get(String name) throws UnsupportedOperationException {
-        String s = values.get(name);
-        if (s != null) return s;
-
-        String key = name.replace(".", "_");
-        String ev = System.getenv(key);
-        if (ev != null) {
-            values.put(name, ev);
-            return ev;
+        String value = values.get(name);
+        if (value != null) {
+            return value;
         }
 
-        String pv = props.getProperty(name);
-        if (pv != null) {
-            values.put(name, pv);
-            return pv;
+        String envValue = System.getenv(name.replace(".", "_"));
+        if (envValue != null) {
+            values.put(name, envValue);
+            return envValue;
+        }
+
+        String propValue = props.getProperty(name);
+        if (propValue != null) {
+            values.put(name, propValue);
+            return propValue;
         }
 
         throw new UnsupportedOperationException("Property " + name + " was not found");
