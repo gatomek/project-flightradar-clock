@@ -1,5 +1,7 @@
 # Ansible
 
-```
-ansible-playbook -i inventory.ini playbooks/radar-clock.yml
+## Setup application
+
+```sh
+ansible-playbook -i inventory.ini playbooks/setup.yml
 ```
