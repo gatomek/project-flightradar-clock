@@ -7,16 +7,17 @@
   become_method: sudo
   remote_user: "{{remote_admin}}"
   tasks:
-    - name: "Creating user {{app_name}}"
+    - name: "Creating system user {{app_name}}"
       user:
         name: "{{app_name}}"
-        shell: /bin/bash
-        create_home: yes
-        password: "{{user_password | password_hash('sha512') }}"
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
+        password_lock: true
         state: present
-    - name: "Create folder app in {{app_name}} home folder"
+    - name: "Create app folder app in /opt/{{app_name}}/app"
       file:
-        path: "/home/{{app_name}}/app"
+        path: "/opt/{{app_name}}/app"
         state: directory
         owner: "{{app_name}}"
         group: "{{app_name}}"
@@ -24,7 +25,7 @@
     - name: Copy app to app folder
       copy:
         src: "../../target/{{app_name}}-jar-with-dependencies.jar"
-        dest: "/home/{{app_name}}/app/{{app_name}}.jar"
+        dest: "/opt/{{app_name}}/app/{{app_name}}.jar"
         owner: "{{app_name}}"
         group: "{{app_name}}"
     - name: "Render template to /etc/systemd/system/{{app_name}}.service"
